@@ -53,7 +53,7 @@ ingested: YYYY-MM-DD
 ---
 ```
 
-Then the document content. For long documents, preserve structure (headings, key sections) but summarize repetitive content.
+Then the complete document content — verbatim, unabridged. Preserve all structure (headings, tables, lists, section text). Do NOT summarize, excerpt, or compress any part of it. Long documents should be saved in full. vault-daily-sync (Phase 2) is the only place in the pipeline where synthesis and compression happen. If you summarize here, the wiki will synthesize from pre-digested content and lose critical detail — job titles become role categories, specific decisions become vague references, named projects get dropped.
 
 ### Deduplication
 Check if a file with the same slug already exists. If the existing file has the same `source_url`:
@@ -76,6 +76,7 @@ Append to `log.md`:
 
 ## Rules
 - ONLY save to `sources/documents/`. Never touch `wiki/`.
-- Preserve document structure and key decisions.
+- Save the complete document content verbatim — no summarization, no excerpting. Full text only.
+- Structure (headings, tables, lists) must be preserved as-is.
 - Don't re-save unchanged documents.
 - **NEVER use Bash for data processing** -- the safety classifier hard-blocks shell expansions, loops, cd+redirect, jq pipes, and python -c. Use Read/Write/Grep/Glob tools instead. Parse JSON in-context. Bash is ONLY for: git commands, date, and trivial single commands with no pipes or redirections.

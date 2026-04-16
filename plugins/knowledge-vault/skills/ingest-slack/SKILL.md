@@ -74,6 +74,23 @@ ingested: YYYY-MM-DD
 
 **Mentions**: Save into the relevant DM or channel file (don't create separate mentions file).
 
+### Message format (verbatim)
+
+For each saved message/thread, use this format:
+```
+**{author-display-name}** [{HH:MM}]:
+{Full message text — verbatim, unedited}
+
+  ↳ **{reply-author}** [{HH:MM}]: {Full reply text — verbatim}
+```
+
+**Critical**: Preserve the complete message text exactly as written. Do NOT:
+- Paraphrase or summarize any message
+- Abbreviate long messages
+- Replace specifics with generalizations ("discussed the project" instead of the actual content)
+
+The filter in Step 2 decides WHAT to save. Once you decide to save something, capture it in full. vault-daily-sync reads these raw files and extracts meaning — it needs the actual words, not your interpretation of them.
+
 ## Step 3: Update Ingest Timestamp
 
 Write current ISO timestamp to `sources/slack/.last-ingest`

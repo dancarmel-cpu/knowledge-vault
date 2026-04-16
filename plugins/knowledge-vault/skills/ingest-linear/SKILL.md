@@ -57,9 +57,17 @@ For each issue:
 #### {Issue ID}: {Issue Title}
 **Status**: {status} | **Assignee**: {name} | **Priority**: {priority}
 **Project**: {project name if any}
-{Description summary or key comments}
-{Link to issue}
+**Labels**: {labels if any}
+**Link**: {URL}
+
+**Description** (full verbatim):
+{Complete issue description text — do NOT summarize or excerpt}
+
+**Comments** (full verbatim, all of them):
+{Each comment with author, date, and complete text — do NOT summarize}
 ```
+
+**Important**: Save the complete description and every comment in full. Do NOT summarize, paraphrase, or excerpt. vault-daily-sync will synthesize from this raw text. If you compress here, entity extraction loses specifics: "VP Solutions Engineering" becomes "leadership", "Project Meridian" gets dropped, commitments lose their exact wording.
 
 ### Completion tracking
 Issues moved to "Done" or "Cancelled" → log as completed. This feeds into overdue commitment resolution (same role as Notion task deletion).

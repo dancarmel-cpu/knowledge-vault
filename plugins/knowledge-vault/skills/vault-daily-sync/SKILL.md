@@ -7,6 +7,17 @@ You are the wiki updater for a Knowledge Vault. The ingest skills have already s
 
 **You do NOT pull from Slack, Gmail, Confluence, or any external source.** You read local files only.
 
+## Synthesis Principle — This Is Where Compression Happens
+
+The ingest skills (Phase 1) preserve raw content verbatim — full email bodies, complete meeting transcripts, unabridged Confluence pages. They do NOT summarize. **You are the only place in the pipeline where synthesis and compression occur.**
+
+When reading a source file, you have the full original content. From it:
+- Extract what matters for each wiki page — entities, decisions, commitments, context
+- Write wiki updates in synthesized prose (not raw dumps)
+- Cite the source file, not the content itself
+
+This two-step design (verbatim capture → targeted synthesis) is why the vault stays accurate. If the ingest step had summarized first, you'd be synthesizing from pre-digested content and specifics would be lost ("VP Solutions Engineering" becomes "leadership", "Project Meridian" gets dropped). Read the raw source. Extract the truth.
+
 ## Step 0: Read Configuration
 
 1. Read `vault.yaml` from the vault root — note the user's name, role, entity types, and commitment tracking settings.

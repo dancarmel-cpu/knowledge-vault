@@ -47,7 +47,7 @@ ingested: YYYY-MM-DD
 ---
 ```
 
-Then the full meeting notes/transcript content below frontmatter.
+Then the **complete, verbatim meeting notes and transcript content** below frontmatter — every word, every participant quote, every action item, every decision. Do NOT summarize, excerpt, or paraphrase. Granola transcripts are the richest raw source available; vault-daily-sync reads these in full during Phase 2 synthesis. Compressing here means losing the specific job titles, exact commitments, and named projects that make the wiki accurate.
 
 ## Step 4: Log
 
