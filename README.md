@@ -38,37 +38,102 @@ Leave feedback on your daily brief and the next pipeline run reads it, converts 
 ### Commitment Tracking
 The vault tracks your explicit commitments (requiring direct evidence — a quote or assignment) and maintains an overdue items page with day counts. Task completions from Notion/Linear/Jira are treated as resolution signals.
 
-## Quick Start
+## Installation
 
 ### Prerequisites
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+- **Claude Code** — Desktop app (Mac/Windows) or CLI
 - At least one data source connected as an MCP server (Slack, Gmail, Granola, etc.)
 - (Recommended) [Obsidian](https://obsidian.md) for browsing the wiki graph
 
-### Setup
+---
 
-Run the setup wizard:
+### Option A: Claude Code Desktop (recommended)
 
+**Step 1 — Add the marketplace**
+
+Open Claude Code Desktop. Go to **Settings > Plugins > Manage Marketplaces** and add:
+
+```
+dancarmel-cpu/knowledge-vault
+```
+
+Or from the built-in terminal inside Desktop:
+```bash
+claude plugin marketplace add dancarmel-cpu/knowledge-vault
+```
+
+**Step 2 — Install the plugin**
+
+Go to **Settings > Plugins** and enable **knowledge-vault**. Or from terminal:
+```bash
+claude plugin install knowledge-vault@knowledge-vault-marketplace
+```
+
+**Step 3 — Run the setup wizard**
+
+Start a new conversation in Claude Code Desktop and type:
 ```
 /vault-setup
 ```
 
 The wizard will:
-1. Detect your connected MCP servers
-2. Ask targeted questions about your role and preferences
-3. Generate `vault.yaml` (config) and `CLAUDE.md` (schema)
-4. Create the directory structure
+1. Detect your connected MCP servers (Slack, Gmail, Granola, Confluence, etc.)
+2. Ask a few questions about your role, key contacts, and channels
+3. Generate your `vault.yaml` config and `CLAUDE.md` schema
+4. Create the full vault directory structure
 5. Schedule the daily pipeline
 
-### First Run
+**Step 4 — First pipeline run**
 
-After setup, run the pipeline manually:
-
+In the same conversation (or a new one), type:
 ```
 /vault-orchestrator
 ```
 
-This pulls recent data from all enabled sources and builds your initial wiki. Takes 5-10 minutes.
+This pulls recent data from all your enabled sources and builds your initial wiki. Takes ~10 minutes.
+
+**Step 5 — Open in Obsidian**
+
+Point Obsidian at your vault folder (default: `~/Documents/Vault`). You'll see the knowledge graph immediately.
+
+---
+
+### Option B: Claude Code CLI (terminal)
+
+**Step 1 — Add the marketplace and install**
+```bash
+claude plugin marketplace add dancarmel-cpu/knowledge-vault
+claude plugin install knowledge-vault@knowledge-vault-marketplace
+```
+
+**Step 2 — Run setup**
+```bash
+cd ~/Documents/Vault    # or wherever you want the vault
+claude
+```
+Then inside the Claude session:
+```
+/vault-setup
+```
+
+**Step 3 — First pipeline run**
+```
+/vault-orchestrator
+```
+
+**Step 4 — Open in Obsidian**
+
+Point Obsidian at the vault folder to browse the wiki graph.
+
+---
+
+### After Installation
+
+Your vault runs automatically on the schedule you configured (default: 8am weekdays). You can also:
+- Run `/vault-orchestrator` anytime to trigger a manual pipeline run
+- Run `/vault-lint` for a weekly health check
+- Run `/daily-brief` to generate a morning briefing on demand
+- Just ask questions — Claude reads from the wiki automatically
 
 ## Architecture
 
