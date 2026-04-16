@@ -1,0 +1,16 @@
+# HOT -- Vault State (auto-generated)
+
+Last pipeline run: never
+Vault page count: 0 wiki pages, 0 sources
+
+---
+
+This vault was just created. Run the orchestrator pipeline to populate it:
+- Manual: /vault-orchestrator
+- Scheduled: pipeline runs automatically at the configured time
+
+## Active Projects
+(none yet -- ingested sources will populate this)
+
+## Active Threads
+(none yet)

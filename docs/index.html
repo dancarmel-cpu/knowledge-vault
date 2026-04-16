@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Vault — Welcome Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface2: #eef0f4;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.04);
+  --blue: #2563eb;
+  --blue-bg: rgba(37,99,235,0.06);
+  --blue-border: rgba(37,99,235,0.15);
+  --green: #059669;
+  --green-bg: rgba(5,150,105,0.06);
+  --green-border: rgba(5,150,105,0.15);
+  --amber: #d97706;
+  --amber-bg: rgba(217,119,6,0.06);
+  --amber-border: rgba(217,119,6,0.15);
+  --red: #dc2626;
+  --red-bg: rgba(220,38,38,0.05);
+  --red-border: rgba(220,38,38,0.12);
+  --purple: #7c3aed;
+  --purple-bg: rgba(124,58,237,0.06);
+  --purple-border: rgba(124,58,237,0.15);
+  --teal: #0d9488;
+  --teal-bg: rgba(13,148,136,0.06);
+  --teal-border: rgba(13,148,136,0.15);
+  --slate: #0f172a;
+  --slate2: #334155;
+  --slate3: #64748b;
+  --slate4: #94a3b8;
+  --font: 'Inter', -apple-system, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--slate2);
+  font-family: var(--font); -webkit-font-smoothing: antialiased;
+}
+
+.deck { position: fixed; inset: 0; z-index: 1; }
+
+.slide {
+  position: absolute; inset: 0;
+  padding: 3rem 5.5rem;
+  display: flex; flex-direction: column; justify-content: center;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.slide.active { opacity: 1; transform: none; pointer-events: all; }
+.slide.prev { opacity: 0; transform: translateY(-16px); }
+
+.slide.active .a { animation: up 0.45s ease both; }
+.slide.active .a:nth-child(1) { animation-delay: 0.04s; }
+.slide.active .a:nth-child(2) { animation-delay: 0.08s; }
+.slide.active .a:nth-child(3) { animation-delay: 0.12s; }
+.slide.active .a:nth-child(4) { animation-delay: 0.16s; }
+.slide.active .a:nth-child(5) { animation-delay: 0.2s; }
+.slide.active .a:nth-child(6) { animation-delay: 0.24s; }
+.slide.active .a:nth-child(7) { animation-delay: 0.28s; }
+.slide.active .a:nth-child(8) { animation-delay: 0.32s; }
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Progress */
+.progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  transition: width 0.4s ease; z-index: 200;
+}
+
+/* Nav */
+.nav {
+  position: fixed; bottom: 1.5rem; right: 2rem;
+  display: flex; align-items: center; gap: 0.6rem; z-index: 200;
+}
+.nav button {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--slate3); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: all 0.15s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.nav button:hover { border-color: var(--blue); color: var(--blue); }
+.nav .ct { font: 500 0.7rem var(--mono); color: var(--slate4); }
+
+/* Type */
+.kicker {
+  font: 600 0.65rem var(--mono); text-transform: uppercase;
+  letter-spacing: 0.14em; color: var(--blue); margin-bottom: 0.6rem;
+}
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--slate); }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; color: var(--slate); margin-bottom: 1rem; }
+h3 { font-size: 1rem; font-weight: 700; color: var(--slate); margin-bottom: 0.4rem; }
+p { font-size: 0.88rem; line-height: 1.65; }
+.lead { font-size: 1.05rem; line-height: 1.7; color: var(--slate2); max-width: 640px; }
+.sm { font-size: 0.78rem; color: var(--slate3); }
+.mono { font-family: var(--mono); font-size: 0.84em; color: var(--blue); }
+.b { font-weight: 600; color: var(--slate); }
+.blue { color: var(--blue); font-weight: 600; }
+.green { color: var(--green); font-weight: 600; }
+.amber { color: var(--amber); font-weight: 600; }
+.red { color: var(--red); font-weight: 600; }
+.purple { color: var(--purple); font-weight: 600; }
+.teal { color: var(--teal); font-weight: 600; }
+
+/* Layout */
+.row { display: flex; gap: 2rem; align-items: start; }
+.col { flex: 1; }
+.mt { margin-top: 0.8rem; }
+.mt2 { margin-top: 1.2rem; }
+
+/* Cards */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 0.9rem 1.1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.card h4 { font-size: 0.82rem; font-weight: 650; color: var(--slate); margin-bottom: 0.15rem; }
+.card p { font-size: 0.78rem; color: var(--slate3); line-height: 1.5; }
+.card ul { list-style: none; }
+.card li { font-size: 0.78rem; color: var(--slate3); line-height: 1.5; padding: 0.1rem 0 0.1rem 0.8rem; position: relative; }
+.card li::before { content: ''; position: absolute; left: 0; top: 0.5rem; width: 4px; height: 4px; border-radius: 50%; background: var(--slate4); }
+
+.card-blue { border-left: 3px solid var(--blue); }
+.card-green { border-left: 3px solid var(--green); }
+.card-amber { border-left: 3px solid var(--amber); }
+.card-red { border-left: 3px solid var(--red); }
+.card-purple { border-left: 3px solid var(--purple); }
+.card-teal { border-left: 3px solid var(--teal); }
+
+/* Callout */
+.callout { border-radius: 10px; padding: 0.9rem 1.2rem; }
+.callout-blue { background: var(--blue-bg); border: 1px solid var(--blue-border); }
+.callout-green { background: var(--green-bg); border: 1px solid var(--green-border); }
+.callout-amber { background: var(--amber-bg); border: 1px solid var(--amber-border); }
+.callout-red { background: var(--red-bg); border: 1px solid var(--red-border); }
+.callout-purple { background: var(--purple-bg); border: 1px solid var(--purple-border); }
+.callout-teal { background: var(--teal-bg); border: 1px solid var(--teal-border); }
+
+/* Code block */
+.code {
+  background: #1e293b; border-radius: 10px; padding: 0.9rem 1.2rem;
+  font: 400 0.72rem/1.8 var(--mono); color: #94a3b8;
+  overflow-x: auto;
+}
+.code .k { color: #7dd3fc; }
+.code .s { color: #86efac; }
+.code .c { color: #475569; }
+.code .v { color: #e2e8f0; }
+.code .h { color: #fbbf24; }
+
+/* Stat */
+.stat { text-align: center; }
+.stat-n { font: 800 2.4rem/1 var(--mono); letter-spacing: -0.03em; }
+.stat-l { font-size: 0.72rem; color: var(--slate3); margin-top: 0.15rem; }
+
+/* Title & close slides */
+.s-title { background: linear-gradient(135deg, #f0f4ff 0%, #f7f8fa 50%, #f0fdf4 100%); }
+.s-title h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 0.8rem; }
+.s-title .meta { font-size: 0.82rem; color: var(--slate3); margin-top: 1.8rem; display: flex; gap: 1.5rem; }
+
+.s-close { text-align: center; align-items: center; background: linear-gradient(135deg, #f0f4ff 0%, #f7f8fa 50%, #f0fdf4 100%); }
+.s-close h1 { font-size: 2.2rem; margin-bottom: 1.2rem; }
+
+/* Steps */
+.steps-row { display: flex; gap: 0.5rem; counter-reset: step; }
+.step {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 0.8rem 0.9rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.step::before {
+  counter-increment: step; content: counter(step);
+  font: 700 1rem var(--mono); color: var(--blue); display: block; margin-bottom: 0.2rem;
+}
+.step h4 { font-size: 0.78rem; font-weight: 650; color: var(--slate); margin-bottom: 0.1rem; }
+.step p { font-size: 0.72rem; color: var(--slate3); line-height: 1.4; }
+
+/* Badge */
+.badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font: 500 0.65rem var(--mono); padding: 0.2rem 0.55rem;
+  border-radius: 5px; white-space: nowrap;
+}
+.badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+.badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.badge-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+.badge-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+.badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+/* Ingest grid */
+.ingest-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem;
+}
+.ingest-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.5rem 0.6rem; text-align: center;
+  transition: all 0.15s;
+}
+.ingest-item.active { border-color: var(--green); background: var(--green-bg); }
+.ingest-item .icon { font-size: 1.3rem; display: block; margin-bottom: 0.15rem; }
+.ingest-item .name { font: 600 0.68rem var(--mono); color: var(--slate); display: block; }
+.ingest-item .desc { font-size: 0.6rem; color: var(--slate3); display: block; margin-top: 0.05rem; }
+
+/* Principle pill */
+.principle {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  padding: 0.55rem 0; border-bottom: 1px solid var(--border2);
+}
+.principle:last-child { border-bottom: none; }
+.principle-num {
+  font: 700 0.9rem var(--mono); min-width: 1.6rem;
+  text-align: center; padding-top: 0.05rem;
+}
+.principle-body h4 { font-size: 0.82rem; font-weight: 650; color: var(--slate); }
+.principle-body p { font-size: 0.72rem; color: var(--slate3); line-height: 1.4; }
+
+/* Table */
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+.tbl th { text-align: left; padding: 0.4rem 0.6rem; background: #f8fafc; color: var(--slate3); font-weight: 600; border-bottom: 1px solid var(--border); font-size: 0.7rem; }
+.tbl td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border2); color: var(--slate2); line-height: 1.4; }
+.tbl td:first-child { font-weight: 600; color: var(--slate); font-family: var(--mono); font-size: 0.72rem; }
+
+/* Timeline */
+.timeline { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 1.8rem; }
+.timeline::before { content: ''; position: absolute; left: 0.38rem; top: 0.3rem; bottom: 0.3rem; width: 2px; background: linear-gradient(var(--amber), var(--blue), var(--green)); opacity: 0.25; }
+.tl-item { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.25rem 0; position: relative; }
+.tl-item::before { content: ''; position: absolute; left: -1.42rem; top: 0.38rem; width: 7px; height: 7px; border-radius: 50%; }
+.tl-amber::before { background: var(--amber); }
+.tl-blue::before { background: var(--blue); }
+.tl-green::before { background: var(--green); }
+.tl-purple::before { background: var(--purple); }
+.tl-body h4 { font-size: 0.76rem; font-weight: 650; color: var(--slate); }
+.tl-body p { font-size: 0.68rem; color: var(--slate3); line-height: 1.35; }
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="deck" id="deck">
+
+<!-- ═══════════════════════════════════════
+     SLIDE 1 — TITLE
+════════════════════════════════════════ -->
+<div class="slide s-title active" data-i="0">
+  <div class="kicker a">A Claude Code Plugin</div>
+  <h1 class="a">Knowledge Vault</h1>
+  <p class="lead a" style="margin-top:0.4rem;">A self-maintaining personal knowledge base that ingests your Slack, email, meetings, and documents &mdash; then synthesizes them into a structured, evidence-backed wiki that keeps itself up to date.</p>
+  <div class="a" style="display:flex;gap:0.5rem;margin-top:1.5rem;flex-wrap:wrap;">
+    <span class="badge badge-blue">10 data sources</span>
+    <span class="badge badge-green">automated daily pipeline</span>
+    <span class="badge badge-purple">self-correcting validation</span>
+    <span class="badge badge-amber">confidence scoring</span>
+    <span class="badge badge-teal">obsidian-native</span>
+  </div>
+  <div class="meta a">
+    <span>Built by Dan Carmel</span>
+    <span>Amplitude &bull; April 2026</span>
+    <span>Arrow keys to navigate</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 2 — THE PROBLEM
+════════════════════════════════════════ -->
+<div class="slide" data-i="1">
+  <div class="kicker a">The Problem</div>
+  <h2 class="a">Your knowledge is scattered. Your AI keeps starting from scratch.</h2>
+  <div class="a" style="display:flex;gap:2rem;align-items:start;">
+    <div style="flex:1;">
+      <p style="font-size:0.88rem;color:var(--slate2);margin-bottom:0.8rem;">
+        You work across <span class="b">8+ tools</span> every day. Critical context lives in meeting transcripts, Slack threads, docs, and emails. When you ask Claude for help, it has none of this.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:0.4rem;">
+        <div class="card card-red">
+          <h4 style="color:var(--red);">Every session starts at zero</h4>
+          <p>Claude doesn't remember last week's meeting, that customer's pain point, or the decision you made on Tuesday. You re-explain context every time.</p>
+        </div>
+        <div class="card card-red">
+          <h4 style="color:var(--red);">Skills can't share what they learn</h4>
+          <p>Your meeting-prep skill, daily planner, and customer-sync all independently search the same systems. One skill's discovery is invisible to the others.</p>
+        </div>
+        <div class="card card-red">
+          <h4 style="color:var(--red);">Knowledge rots silently</h4>
+          <p>That customer changed their requirements 3 weeks ago. Your notes still show the old version. Nothing flags the contradiction.</p>
+        </div>
+      </div>
+    </div>
+    <div style="flex:0.85;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+        <p class="sm" style="margin-bottom:0.6rem;font-weight:600;color:var(--slate);">Sound familiar?</p>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <div style="font-size:0.76rem;padding:0.4rem 0.6rem;background:#fef2f2;border-radius:6px;color:var(--slate2);border-left:3px solid var(--red);">"What did the customer say about that feature in the meeting last week?"</div>
+          <div style="font-size:0.76rem;padding:0.4rem 0.6rem;background:#fef2f2;border-radius:6px;color:var(--slate2);border-left:3px solid var(--red);">"Didn't I already tell Claude about this project?"</div>
+          <div style="font-size:0.76rem;padding:0.4rem 0.6rem;background:#fef2f2;border-radius:6px;color:var(--slate2);border-left:3px solid var(--red);">"Let me find that Slack thread from 2 weeks ago..."</div>
+          <div style="font-size:0.76rem;padding:0.4rem 0.6rem;background:#fef2f2;border-radius:6px;color:var(--slate2);border-left:3px solid var(--red);">"Wait, I thought we decided the opposite?"</div>
+        </div>
+        <div class="callout callout-blue" style="margin-top:0.7rem;">
+          <p style="font-size:0.78rem;">The vault solves all of these. Not by searching harder &mdash; by <span class="b">maintaining synthesized knowledge</span> that accumulates over time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 3 — THE SOLUTION: THREE LAYERS
+════════════════════════════════════════ -->
+<div class="slide" data-i="2">
+  <div class="kicker a">The Solution</div>
+  <h2 class="a">Three immutable layers. Raw source first, wiki second, always.</h2>
+  <div class="a" style="display:flex;gap:2.5rem;align-items:start;">
+    <div style="flex:1.2;">
+      <svg viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;">
+        <!-- Layer 3: Schema -->
+        <rect x="10" y="8" width="460" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+        <text x="30" y="30" fill="#7c3aed" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">SCHEMA</text>
+        <text x="100" y="30" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">CLAUDE.md + vault.yaml</text>
+        <text x="30" y="46" fill="#64748b" font-family="Inter, sans-serif" font-size="8.5">Entity types, page templates, confidence scoring, cardinal rules &mdash; auto-generated during setup</text>
+
+        <path d="M240 64 L240 86" stroke="#7c3aed" stroke-width="1" opacity="0.3" stroke-dasharray="3 2"/>
+        <text x="252" y="78" fill="#7c3aed" font-family="Inter, sans-serif" font-size="7" opacity="0.6">governs</text>
+
+        <!-- Layer 2: Wiki -->
+        <rect x="10" y="90" width="460" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+        <text x="30" y="112" fill="#2563eb" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">WIKI</text>
+        <text x="80" y="112" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">wiki/</text>
+        <text x="125" y="112" fill="#64748b" font-family="Inter, sans-serif" font-size="9">&mdash; LLM-maintained, cross-linked entity pages</text>
+        <text x="30" y="130" fill="#64748b" font-family="Inter, sans-serif" font-size="8.5">people/ &bull; customers/ &bull; projects/ &bull; decisions/ &bull; concepts/ &bull; threads/</text>
+
+        <path d="M240 146 L240 170" stroke="#2563eb" stroke-width="1" opacity="0.3" stroke-dasharray="3 2"/>
+        <text x="252" y="162" fill="#2563eb" font-family="Inter, sans-serif" font-size="7" opacity="0.6">derived from</text>
+
+        <!-- Layer 1: Sources -->
+        <rect x="10" y="174" width="460" height="56" rx="8" fill="#fefce8" stroke="#d97706" stroke-width="1.2"/>
+        <text x="30" y="196" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">SOURCES</text>
+        <text x="105" y="196" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">sources/</text>
+        <text x="170" y="196" fill="#64748b" font-family="Inter, sans-serif" font-size="9">&mdash; raw, immutable audit trail</text>
+        <text x="30" y="214" fill="#64748b" font-family="Inter, sans-serif" font-size="8.5">meetings/ &bull; slack/ &bull; confluence/ &bull; documents/ &bull; articles/</text>
+        <rect x="380" y="182" width="80" height="18" rx="4" fill="rgba(217,119,6,0.1)"/>
+        <text x="420" y="194" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">IMMUTABLE</text>
+
+        <!-- Output arrow -->
+        <rect x="10" y="248" width="460" height="24" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="0.8"/>
+        <text x="30" y="264" fill="#059669" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">OUTPUT</text>
+        <text x="95" y="264" fill="#0f172a" font-family="Inter, sans-serif" font-size="9" font-weight="600">HOT.md</text>
+        <text x="152" y="264" fill="#64748b" font-family="Inter, sans-serif" font-size="8.5">+ daily briefs + on-demand queries</text>
+        <path d="M240 230 L240 247" stroke="#059669" stroke-width="1" opacity="0.3" stroke-dasharray="3 2"/>
+      </svg>
+    </div>
+    <div style="flex:0.8;">
+      <div class="card card-amber" style="margin-bottom:0.5rem;">
+        <h4>The Cardinal Rule</h4>
+        <p>Before editing ANY wiki page, the source data must exist as an immutable file in <span class="mono">sources/</span>. Every wiki claim traces back to a real source. <span class="b">This is what prevents hallucination.</span></p>
+      </div>
+      <div class="card card-blue" style="margin-bottom:0.5rem;">
+        <h4>Confidence Scoring</h4>
+        <p>Every page carries a score (0.3&ndash;0.9) reflecting evidence quality. One Slack mention = 0.3. Meeting + doc + Slack = 0.7. Verified across 3+ sources over weeks = 0.9.</p>
+      </div>
+      <div class="card card-purple" style="margin-bottom:0.5rem;">
+        <h4>Entity Stubs Are Mandatory</h4>
+        <p>Every named person, customer, and project gets a wiki page &mdash; no judgment about "importance." A stub page is better than a broken wikilink.</p>
+      </div>
+      <div class="card card-green">
+        <h4>Obsidian-Native</h4>
+        <p>All files are plain markdown with <span class="mono">[[wikilinks]]</span>. Open in Obsidian to see the knowledge graph. Zero vendor lock-in.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 4 — THE PIPELINE
+════════════════════════════════════════ -->
+<div class="slide" data-i="3">
+  <div class="kicker a">Architecture</div>
+  <h2 class="a">A 5-phase pipeline runs every morning &mdash; fully automated</h2>
+  <div class="a">
+    <svg viewBox="0 0 940 310" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+      <!-- Orchestrator wrapper -->
+      <rect x="5" y="15" width="930" height="270" rx="12" fill="rgba(37,99,235,0.02)" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="20" y="34" fill="#2563eb" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">vault-orchestrator</text>
+      <text x="170" y="34" fill="#64748b" font-family="Inter, sans-serif" font-size="8">runs daily &mdash; each phase is a separate subagent with fresh context</text>
+
+      <!-- Phase 0 -->
+      <rect x="20" y="52" width="130" height="70" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.2"/>
+      <text x="85" y="68" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700">PHASE 0</text>
+      <text x="85" y="84" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Glean Sweep</text>
+      <text x="85" y="100" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Cross-app activity benchmark</text>
+      <text x="85" y="112" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">+ brief feedback loop</text>
+      <rect x="32" y="114" width="47" height="11" rx="3" fill="rgba(217,119,6,0.1)"/>
+      <text x="55" y="122" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="5.5">OPTIONAL</text>
+
+      <!-- Arrow 0->1 -->
+      <path d="M150 87 L175 87" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+      <!-- Phase 1 -->
+      <rect x="180" y="42" width="235" height="118" rx="8" fill="#fefce8" stroke="#d97706" stroke-width="1.2"/>
+      <text x="297" y="58" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700">PHASE 1: PARALLEL INGEST</text>
+      <text x="297" y="72" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Only enabled sources run &mdash; pick your stack in vault.yaml</text>
+
+      <!-- Ingest boxes -->
+      <rect x="192" y="80" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="224" y="91" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">granola</text>
+      <rect x="262" y="80" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="294" y="91" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">slack</text>
+      <rect x="332" y="80" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="364" y="91" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">gmail</text>
+      <rect x="192" y="100" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="224" y="111" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">confluence</text>
+      <rect x="262" y="100" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="294" y="111" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">notion</text>
+      <rect x="332" y="100" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="364" y="111" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">gdrive</text>
+      <rect x="192" y="120" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="224" y="131" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">glean</text>
+      <rect x="262" y="120" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="294" y="131" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">linear/jira</text>
+      <rect x="332" y="120" width="65" height="16" rx="3" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.2)" stroke-width="0.7"/>
+      <text x="364" y="131" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="6">claude-conv</text>
+
+      <!-- sources/ bar -->
+      <text x="297" y="153" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="7">&#8595;</text>
+      <rect x="210" y="158" width="175" height="20" rx="5" fill="#fefce8" stroke="#d97706" stroke-width="0.8" stroke-dasharray="4 3"/>
+      <text x="297" y="172" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="8" font-weight="500">sources/ (immutable)</text>
+
+      <!-- Arrow 1->2 -->
+      <path d="M415 100 L440 100" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+      <!-- Phase 2 -->
+      <rect x="445" y="52" width="150" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="520" y="68" text-anchor="middle" fill="#2563eb" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700">PHASE 2: SYNTHESIZE</text>
+      <text x="520" y="84" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">vault-daily-sync</text>
+      <text x="520" y="100" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Extract entities, update wiki,</text>
+      <text x="520" y="112" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">cross-link, regenerate HOT.md</text>
+
+      <!-- Arrow 2->2.5 -->
+      <path d="M595 87 L625 87" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+      <!-- Phase 2.5 -->
+      <rect x="630" y="52" width="140" height="82" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="700" y="68" text-anchor="middle" fill="#7c3aed" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700">PHASE 2.5: VALIDATE</text>
+      <text x="700" y="84" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="9" font-weight="600">vault-validate</text>
+      <text x="700" y="100" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Wiki vs Glean benchmark</text>
+      <text x="700" y="112" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Gaps? targeted ingest + fix</text>
+      <text x="700" y="124" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Stale data? correct it now</text>
+
+      <!-- Arrow 2.5->3 -->
+      <path d="M770 87 L800 87" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+      <!-- Phase 3 -->
+      <rect x="805" y="52" width="120" height="70" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+      <text x="865" y="68" text-anchor="middle" fill="#059669" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700">PHASE 3: OUTPUT</text>
+      <text x="865" y="84" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">daily-brief</text>
+      <text x="865" y="100" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Notion, Slack, or local</text>
+      <text x="865" y="112" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Prioritized morning read</text>
+
+      <!-- Feedback loop -->
+      <path d="M700 134 L700 200 L297 200 L297 178" stroke="#7c3aed" stroke-width="1" opacity="0.4" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
+      <text x="498" y="215" text-anchor="middle" fill="#7c3aed" font-family="Inter, sans-serif" font-size="7" opacity="0.7">gaps found &rarr; new source files &rarr; wiki update (full cardinal rule loop)</text>
+
+      <!-- Glean sweep benchmark feeds into validate -->
+      <path d="M85 122 L85 230 L700 230 L700 134" stroke="#d97706" stroke-width="0.8" opacity="0.3" stroke-dasharray="3 3" marker-end="url(#ar3)"/>
+      <text x="85" y="248" fill="#d97706" font-family="Inter, sans-serif" font-size="6.5" opacity="0.7">benchmark for validation</text>
+
+      <!-- Phase labels at bottom -->
+      <text x="20" y="272" fill="#64748b" font-family="Inter, sans-serif" font-size="7">If any step fails, the orchestrator logs the error and continues. Next run catches up via .last-ingest timestamps.</text>
+
+      <defs>
+        <marker id="ar1" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="none" stroke="#94a3b8" stroke-width="0.8"/></marker>
+        <marker id="ar2" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="none" stroke="#7c3aed" stroke-width="0.8"/></marker>
+        <marker id="ar3" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="none" stroke="#d97706" stroke-width="0.8"/></marker>
+      </defs>
+    </svg>
+  </div>
+  <div class="a" style="display:flex;gap:0.6rem;margin-top:0.3rem;">
+    <div class="callout callout-blue" style="flex:1;">
+      <p style="font-size:0.78rem;"><span class="b">Each phase is a subagent</span> with fresh context. The orchestrator stays tiny. Phase 1 runs all ingests in parallel. Total pipeline: ~10 minutes.</p>
+    </div>
+    <div class="callout callout-green" style="flex:1;">
+      <p style="font-size:0.78rem;"><span class="b">Everything is configurable</span> in vault.yaml. Don't use Confluence? Disable it. No Glean? Phase 0 and 2.5 skip automatically. Your stack, your pipeline.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 5 — PICK YOUR STACK
+════════════════════════════════════════ -->
+<div class="slide" data-i="4">
+  <div class="kicker a">Modular Ingests</div>
+  <h2 class="a">Enable only the data sources you have. Add more anytime.</h2>
+  <div class="a" style="display:flex;gap:2rem;align-items:start;">
+    <div style="flex:1.3;">
+      <div class="ingest-grid" style="margin-bottom:0.8rem;">
+        <div class="ingest-item active">
+          <span class="icon">&#128172;</span>
+          <span class="name">Slack</span>
+          <span class="desc">DMs, channels, @mentions</span>
+        </div>
+        <div class="ingest-item active">
+          <span class="icon">&#9993;</span>
+          <span class="name">Gmail</span>
+          <span class="desc">Sent &amp; received emails</span>
+        </div>
+        <div class="ingest-item active">
+          <span class="icon">&#127908;</span>
+          <span class="name">Granola</span>
+          <span class="desc">Meeting transcripts</span>
+        </div>
+        <div class="ingest-item active">
+          <span class="icon">&#128196;</span>
+          <span class="name">Confluence</span>
+          <span class="desc">Pages in tracked spaces</span>
+        </div>
+        <div class="ingest-item active">
+          <span class="icon">&#9989;</span>
+          <span class="name">Notion</span>
+          <span class="desc">Tasks + completion tracking</span>
+        </div>
+        <div class="ingest-item">
+          <span class="icon">&#128194;</span>
+          <span class="name">Google Drive</span>
+          <span class="desc">Docs, slides, sheets</span>
+        </div>
+        <div class="ingest-item">
+          <span class="icon">&#128269;</span>
+          <span class="name">Glean</span>
+          <span class="desc">Cross-app discovery</span>
+        </div>
+        <div class="ingest-item">
+          <span class="icon">&#9889;</span>
+          <span class="name">Linear</span>
+          <span class="desc">Issues &amp; status changes</span>
+        </div>
+        <div class="ingest-item">
+          <span class="icon">&#128736;</span>
+          <span class="name">Jira</span>
+          <span class="desc">Issues &amp; status changes</span>
+        </div>
+        <div class="ingest-item active">
+          <span class="icon">&#129302;</span>
+          <span class="name">Claude</span>
+          <span class="desc">Significant sessions</span>
+        </div>
+      </div>
+      <p class="sm"><span class="green">Green border</span> = enabled in this example. The setup wizard auto-detects your connected MCPs and only enables what you have.</p>
+
+      <div class="callout callout-amber mt">
+        <p style="font-size:0.78rem;"><span class="b">Each ingest skill does ONE thing:</span> pull data from its source, filter for substance, save to <span class="mono">sources/</span> with frontmatter. It never touches the wiki. This separation is what makes the system robust &mdash; a flaky Gmail auth doesn't break your Slack ingest.</p>
+      </div>
+    </div>
+    <div style="flex:0.7;">
+      <div class="code" style="margin-bottom:0.6rem;">
+        <span class="c"># vault.yaml &mdash; your config</span><br><br>
+        <span class="k">ingests:</span><br>
+        <span class="v">&nbsp;&nbsp;slack:</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;enabled:</span> <span class="h">true</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;dm_contacts:</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- name:</span> <span class="s">"Jane Smith"</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;user_id:</span> <span class="s">"U0A..."</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;channels:</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- name:</span> <span class="s">"#team"</span><br><br>
+        <span class="v">&nbsp;&nbsp;confluence:</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;enabled:</span> <span class="h">true</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;spaces:</span> <span class="s">["ENG", "PM"]</span><br><br>
+        <span class="v">&nbsp;&nbsp;linear:</span><br>
+        <span class="v">&nbsp;&nbsp;&nbsp;&nbsp;enabled:</span> <span class="h">false</span><br>
+      </div>
+      <p class="sm">Toggle any source with one line. The orchestrator only runs enabled ingests.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 6 — CORE PRINCIPLES
+════════════════════════════════════════ -->
+<div class="slide" data-i="5">
+  <div class="kicker a">Principles</div>
+  <h2 class="a">Six rules that make the vault trustworthy</h2>
+  <div class="a" style="display:flex;gap:2rem;align-items:start;">
+    <div style="flex:1;">
+      <div class="principle">
+        <div class="principle-num" style="color:var(--amber);">01</div>
+        <div class="principle-body">
+          <h4>Source-First Immutability</h4>
+          <p>Raw data is saved to <span class="mono">sources/</span> BEFORE any wiki page is touched. Source files are never modified after creation. The wiki is a derived artifact, not the source of truth.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num" style="color:var(--blue);">02</div>
+        <div class="principle-body">
+          <h4>Confidence Scoring</h4>
+          <p>Every wiki page shows how well-evidenced it is. 0.3 = one passing mention. 0.7 = multiple corroborating sources. 0.9 = verified across 3+ sources over time. You always know how much to trust a page.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num" style="color:var(--green);">03</div>
+        <div class="principle-body">
+          <h4>Self-Correcting Validation</h4>
+          <p>Phase 2.5 compares the wiki against reality (Glean sweep). Stale data gets corrected. Missing intel gets fetched. The vault doesn't just accumulate &mdash; it <span class="b">maintains accuracy</span>.</p>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <div class="principle">
+        <div class="principle-num" style="color:var(--purple);">04</div>
+        <div class="principle-body">
+          <h4>Feedback Loop</h4>
+          <p>Leave feedback on your daily brief. The next Glean sweep reads it, converts it to targeted queries, and fills the blind spots. <span class="b">The system improves every day based on what you tell it.</span></p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num" style="color:var(--red);">05</div>
+        <div class="principle-body">
+          <h4>Commitment Tracking with Evidence</h4>
+          <p>The vault only tracks commitments backed by direct evidence &mdash; a quote like "I'll have the deck by Friday." Passing mentions don't count. Overdue items show day counts.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num" style="color:var(--teal);">06</div>
+        <div class="principle-body">
+          <h4>Entity Stubs Are Mandatory</h4>
+          <p>Every named person, customer, and project mentioned in a source gets a wiki page &mdash; even a stub. The vault builds a complete entity graph automatically. No judgment calls about importance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="a callout callout-blue mt">
+    <p style="font-size:0.8rem;">These principles aren't optional guidelines &mdash; they're enforced by the schema (CLAUDE.md) and the pipeline skills. The system follows them even when you're not watching.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 7 — THE SELF-CORRECTING LOOP
+════════════════════════════════════════ -->
+<div class="slide" data-i="6">
+  <div class="kicker a">The Novel Part</div>
+  <h2 class="a">The vault corrects itself. Every day. Automatically.</h2>
+  <div class="a" style="display:flex;gap:2rem;align-items:start;">
+    <div style="flex:1;">
+      <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;">
+        <!-- Brief + Feedback -->
+        <rect x="120" y="10" width="160" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+        <text x="200" y="32" text-anchor="middle" fill="#059669" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">DAILY BRIEF</text>
+        <text x="200" y="48" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="8">You read it, leave feedback</text>
+
+        <!-- Arrow: brief -> feedback -->
+        <path d="M280 35 L340 35 L340 100 L310 100" stroke="#059669" stroke-width="1.2" marker-end="url(#arF)"/>
+
+        <!-- Feedback -->
+        <rect x="200" y="80" width="115" height="42" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+        <text x="257" y="97" text-anchor="middle" fill="#dc2626" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600">YOUR FEEDBACK</text>
+        <text x="257" y="112" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">"Missed the XYZ discussion"</text>
+
+        <!-- Arrow: feedback -> glean sweep -->
+        <path d="M257 122 L257 148" stroke="#dc2626" stroke-width="1" marker-end="url(#arR)"/>
+
+        <!-- Glean Sweep -->
+        <rect x="160" y="150" width="195" height="46" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.2"/>
+        <text x="257" y="168" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">GLEAN SWEEP (Phase 0)</text>
+        <text x="257" y="184" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7.5">Standard queries + feedback-driven queries</text>
+
+        <!-- Arrow: sweep -> validate -->
+        <path d="M257 196 L257 218" stroke="#d97706" stroke-width="1" marker-end="url(#arA2)"/>
+
+        <!-- Validate -->
+        <rect x="140" y="220" width="235" height="46" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+        <text x="257" y="238" text-anchor="middle" fill="#7c3aed" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">VALIDATE (Phase 2.5)</text>
+        <text x="257" y="254" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7.5">Compares wiki vs sweep &rarr; fills gaps &rarr; corrects stale data</text>
+
+        <!-- Arrow: validate -> better wiki -->
+        <path d="M257 266 L257 290" stroke="#7c3aed" stroke-width="1" marker-end="url(#arP2)"/>
+
+        <!-- Better wiki -->
+        <rect x="140" y="292" width="235" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+        <text x="257" y="310" text-anchor="middle" fill="#2563eb" font-family="Inter, sans-serif" font-size="9" font-weight="700">Better wiki &rarr; Better brief tomorrow</text>
+
+        <!-- Loop arrow back to brief -->
+        <path d="M140 310 L40 310 L40 35 L120 35" stroke="#2563eb" stroke-width="1" opacity="0.4" stroke-dasharray="4 3" marker-end="url(#arB2)"/>
+        <text x="40" y="175" text-anchor="middle" fill="#2563eb" font-family="Inter, sans-serif" font-size="7" opacity="0.6" transform="rotate(-90 40 175)">compounding improvement</text>
+
+        <!-- Left side labels -->
+        <rect x="80" y="80" width="110" height="42" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+        <text x="135" y="98" text-anchor="middle" fill="#64748b" font-family="Inter, sans-serif" font-size="7">Without this loop:</text>
+        <text x="135" y="112" text-anchor="middle" fill="#dc2626" font-family="Inter, sans-serif" font-size="7" font-weight="600">same mistakes every day</text>
+
+        <defs>
+          <marker id="arF" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="none" stroke="#059669" stroke-width="0.8"/></marker>
+          <marker id="arR" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="none" stroke="#dc2626" stroke-width="0.8"/></marker>
+          <marker id="arA2" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="none" stroke="#d97706" stroke-width="0.8"/></marker>
+          <marker id="arP2" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="none" stroke="#7c3aed" stroke-width="0.8"/></marker>
+          <marker id="arB2" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="none" stroke="#2563eb" stroke-width="0.8"/></marker>
+        </defs>
+      </svg>
+    </div>
+    <div style="flex:0.9;">
+      <div class="card card-red" style="margin-bottom:0.5rem;">
+        <h4>Day 1: Brief says "Streaming Analytics is blocked on Amy"</h4>
+        <p>You reply: "Amy already answered, this is stale." The system saves your correction.</p>
+      </div>
+      <div class="card card-amber" style="margin-bottom:0.5rem;">
+        <h4>Day 2: Glean sweep reads your feedback</h4>
+        <p>Converts "Amy already answered" into a targeted query. Finds the Slack thread. Saves it as a source. Updates the wiki. Marks the item resolved.</p>
+      </div>
+      <div class="card card-green" style="margin-bottom:0.5rem;">
+        <h4>Day 2+: The brief never shows that stale item again</h4>
+        <p>The wiki page now has the resolution evidence. Confidence score increased. The error is permanently fixed.</p>
+      </div>
+      <div class="callout callout-purple mt">
+        <p style="font-size:0.8rem;">This is not RAG. RAG re-searches every time and can return the same stale answer forever. The vault <span class="b">learns from corrections</span> and never repeats the same mistake.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 8 — SETUP GUIDE
+════════════════════════════════════════ -->
+<div class="slide" data-i="7">
+  <div class="kicker a">Getting Started</div>
+  <h2 class="a">From zero to a working vault in 5 minutes</h2>
+  <div class="steps-row a" style="margin-bottom:0.8rem;">
+    <div class="step">
+      <h4>Install the plugin</h4>
+      <p>Add Knowledge Vault to your Claude Code setup. The skills register automatically.</p>
+    </div>
+    <div class="step">
+      <h4>Run the wizard</h4>
+      <p>Type <span class="mono">/vault-setup</span>. It auto-detects your MCP servers, asks a few questions, and generates your config.</p>
+    </div>
+    <div class="step">
+      <h4>Review vault.yaml</h4>
+      <p>The wizard creates your config with enabled sources, contacts, and channels. Tweak anything.</p>
+    </div>
+    <div class="step">
+      <h4>First pipeline run</h4>
+      <p>Run <span class="mono">/vault-orchestrator</span>. It pulls recent data and builds your initial wiki. ~10 min.</p>
+    </div>
+    <div class="step">
+      <h4>Open in Obsidian</h4>
+      <p>Point Obsidian at your vault folder. See the knowledge graph grow. Browse wiki pages.</p>
+    </div>
+  </div>
+  <div class="a" style="display:flex;gap:0.8rem;">
+    <div style="flex:1;">
+      <div class="code">
+        <span class="c"># The setup wizard detects your MCPs:</span><br><br>
+        <span class="v">Detected MCP servers:</span><br>
+        <span class="s">&nbsp;&nbsp;&#10003; Slack</span> <span class="c">&mdash; will enable Slack ingest</span><br>
+        <span class="s">&nbsp;&nbsp;&#10003; Granola</span> <span class="c">&mdash; will enable meeting ingest</span><br>
+        <span class="s">&nbsp;&nbsp;&#10003; Confluence</span> <span class="c">&mdash; will enable Confluence ingest</span><br>
+        <span class="s">&nbsp;&nbsp;&#10003; Gmail</span> <span class="c">&mdash; will enable Gmail ingest</span><br>
+        <span class="v">&nbsp;&nbsp;&#10007; Linear</span> <span class="c">&mdash; not connected (add later)</span><br>
+        <span class="s">&nbsp;&nbsp;&#10003; Glean</span> <span class="c">&mdash; full validation enabled!</span><br>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <div class="card card-blue" style="margin-bottom:0.4rem;">
+        <h4>What the wizard asks you</h4>
+        <ul>
+          <li>Your name and role (for the schema)</li>
+          <li>Your Slack member ID</li>
+          <li>3&ndash;8 high-signal DM contacts</li>
+          <li>Channels to monitor</li>
+          <li>Confluence spaces to track</li>
+          <li>Active project names (for Glean queries)</li>
+          <li>Where the daily brief should go</li>
+        </ul>
+      </div>
+      <p class="sm">You can change everything later by editing vault.yaml. The system is always reconfigurable.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 9 — WHAT YOU GET
+════════════════════════════════════════ -->
+<div class="slide" data-i="8">
+  <div class="kicker a">Daily Life</div>
+  <h2 class="a">What your morning looks like with the vault</h2>
+  <div class="a" style="display:flex;gap:2rem;align-items:start;">
+    <div style="flex:1;">
+      <div class="timeline">
+        <div class="tl-item tl-amber">
+          <div class="tl-body">
+            <h4>7:55 AM &mdash; Pipeline runs automatically</h4>
+            <p>Pulls overnight Slack, new meetings, email, docs. Synthesizes into wiki pages. Validates against Glean. Generates HOT.md.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-blue">
+          <div class="tl-body">
+            <h4>8:00 AM &mdash; Brief arrives</h4>
+            <p>Notion page (or Slack DM) with today's calendar, top priorities, overdue commitments with day counts, new intel from overnight.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-green">
+          <div class="tl-body">
+            <h4>8:05 AM &mdash; You skim it, leave feedback</h4>
+            <p>"Good but missed the discussion in #ai-general." Type it right there. Tomorrow's sweep will catch it.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-blue">
+          <div class="tl-body">
+            <h4>10:00 AM &mdash; Customer call prep</h4>
+            <p>Ask: "What has Acme said about Feature X?" The vault reads wiki/customers/acme.md &mdash; 6 meetings, 3 Slack threads, 2 docs synthesized. Zero API calls.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-purple">
+          <div class="tl-body">
+            <h4>3:00 PM &mdash; Cross-project question</h4>
+            <p>"Which customers are waiting on the pricing decision?" The vault finds the answer across 4 project pages and 12 customer pages. Cites every source.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-green">
+          <div class="tl-body">
+            <h4>Friday &mdash; Weekly lint runs</h4>
+            <p>vault-lint checks for stale pages, broken links, contradictions, orphan sources, merge candidates. Produces a health report.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:0.7;">
+      <div style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.6rem;">
+        <div class="stat">
+          <div class="stat-n" style="color:var(--amber);">0</div>
+          <div class="stat-l">API calls at query time</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" style="color:var(--blue);">10</div>
+          <div class="stat-l">data sources ingested</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" style="color:var(--green);">~10m</div>
+          <div class="stat-l">daily pipeline runtime</div>
+        </div>
+      </div>
+      <div class="callout callout-green">
+        <p style="font-size:0.78rem;">By week 2 the vault knows more about your work than you can hold in your head. Every Claude session starts with full context. Every query is backed by evidence.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 10 — THE COMPOUNDING EFFECT
+════════════════════════════════════════ -->
+<div class="slide" data-i="9">
+  <div class="kicker a">The Payoff</div>
+  <h2 class="a">Knowledge compounds. Every day makes every skill smarter.</h2>
+  <div class="a" style="display:flex;gap:2rem;align-items:start;">
+    <div style="flex:1;">
+      <div style="display:flex;flex-direction:column;gap:0.7rem;">
+        <div style="display:flex;gap:0.7rem;align-items:flex-start;">
+          <div style="font:700 0.68rem var(--mono);color:var(--amber);min-width:3rem;padding-top:0.15rem;">Day 1</div>
+          <div>
+            <p style="font-size:0.82rem;"><span class="b">Setup + first ingest.</span> Schema generated, 20&ndash;40 wiki pages created from recent sources. Vault is thin but structured.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.7rem;align-items:flex-start;">
+          <div style="font:700 0.68rem var(--mono);color:var(--blue);min-width:3rem;padding-top:0.15rem;">Week 1</div>
+          <div>
+            <p style="font-size:0.82rem;"><span class="b">Pipeline running daily.</span> 100+ source files. Wiki pages getting richer. Skills switch from live API pulls to reading local markdown. Query answers start citing multiple sources.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.7rem;align-items:flex-start;">
+          <div style="font:700 0.68rem var(--mono);color:var(--green);min-width:3rem;padding-top:0.15rem;">Week 3</div>
+          <div>
+            <p style="font-size:0.82rem;"><span class="b">300+ files. 80+ wiki pages. 40+ customer pages.</span> The vault knows your work better than you remember it. Meeting prep reads one page instead of searching 5 systems. Daily briefs surface cross-project patterns.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.7rem;align-items:flex-start;">
+          <div style="font:700 0.68rem var(--mono);color:var(--purple);min-width:3rem;padding-top:0.15rem;">Month+</div>
+          <div>
+            <p style="font-size:0.82rem;"><span class="b">The vault is your institutional memory.</span> You can answer "when did we first discuss X?" with exact dates and sources. New team members can read your wiki to ramp up in hours, not weeks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:0.8;">
+      <div class="code" style="margin-bottom:0.6rem;">
+        <span class="c"># A wiki page after 3 weeks:</span><br><br>
+        <span class="k">title:</span> <span class="s">"Acme Corp"</span><br>
+        <span class="k">type:</span> <span class="v">customer</span><br>
+        <span class="k">confidence:</span> <span class="h">0.9</span><br>
+        <span class="k">source_count:</span> <span class="h">8</span><br>
+        <span class="k">sources:</span><br>
+        <span class="v">&nbsp;&nbsp;- sources/meetings/acme-kickoff.md</span><br>
+        <span class="v">&nbsp;&nbsp;- sources/meetings/acme-review.md</span><br>
+        <span class="v">&nbsp;&nbsp;- sources/meetings/acme-followup.md</span><br>
+        <span class="v">&nbsp;&nbsp;- sources/slack/acme-dm-apr.md</span><br>
+        <span class="v">&nbsp;&nbsp;- sources/slack/team-channel-apr.md</span><br>
+        <span class="v">&nbsp;&nbsp;- sources/confluence/acme-req.md</span><br>
+        <span class="v">&nbsp;&nbsp;- sources/documents/acme-brief.md</span><br>
+        <span class="v">&nbsp;&nbsp;- sources/documents/gmail-apr.md</span><br>
+      </div>
+      <div class="callout callout-green">
+        <p style="font-size:0.78rem;">8 sources across 3 weeks. Confidence 0.9. Any skill that reads this page gets rich, synthesized context <span class="b">instantly</span> &mdash; no API calls, no token waste.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 11 — SKILLS REFERENCE
+════════════════════════════════════════ -->
+<div class="slide" data-i="10">
+  <div class="kicker a">Skills Reference</div>
+  <h2 class="a">18 skills, one system</h2>
+  <div class="a" style="display:flex;gap:1.5rem;align-items:start;">
+    <div style="flex:1;">
+      <h3>You Run These <span class="badge badge-green" style="font-size:0.55rem;">user-invocable</span></h3>
+      <table class="tbl">
+        <tr><th>Skill</th><th>What It Does</th></tr>
+        <tr><td>/vault-setup</td><td>Interactive setup wizard &mdash; detects MCPs, generates config</td></tr>
+        <tr><td>/vault-orchestrator</td><td>Run the full daily pipeline (all phases)</td></tr>
+        <tr><td>/vault-lint</td><td>Weekly health check &mdash; stale pages, broken links, contradictions</td></tr>
+        <tr><td>/daily-brief</td><td>Generate morning briefing (to Notion, Slack, or local)</td></tr>
+        <tr><td>/vault-hot</td><td>Regenerate HOT.md (vault state snapshot)</td></tr>
+      </table>
+
+      <h3 class="mt2">Pipeline Skills <span class="badge badge-amber" style="font-size:0.55rem;">run by orchestrator</span></h3>
+      <table class="tbl">
+        <tr><th>Skill</th><th>Phase</th><th>What It Does</th></tr>
+        <tr><td>glean-sweep</td><td>0</td><td>Cross-app activity benchmark + feedback loop</td></tr>
+        <tr><td>vault-daily-sync</td><td>2</td><td>Read new sources, update wiki, regen HOT.md</td></tr>
+        <tr><td>vault-validate</td><td>2.5</td><td>Compare wiki vs reality, fill gaps, correct stale data</td></tr>
+      </table>
+    </div>
+    <div style="flex:1;">
+      <h3>Ingest Skills <span class="badge badge-amber" style="font-size:0.55rem;">one per source</span></h3>
+      <table class="tbl">
+        <tr><th>Skill</th><th>Source</th><th>Requires</th></tr>
+        <tr><td>ingest-granola</td><td>Meeting transcripts</td><td>Granola MCP</td></tr>
+        <tr><td>ingest-slack</td><td>DMs, channels, @mentions</td><td>Slack MCP</td></tr>
+        <tr><td>ingest-gmail</td><td>Sent/received emails</td><td>Gmail MCP</td></tr>
+        <tr><td>ingest-gdrive</td><td>Recently modified docs</td><td>Glean / GDrive</td></tr>
+        <tr><td>ingest-confluence</td><td>Pages in tracked spaces</td><td>Atlassian MCP</td></tr>
+        <tr><td>ingest-notion</td><td>Tasks + completions</td><td>Notion MCP</td></tr>
+        <tr><td>ingest-linear</td><td>Issues &amp; status</td><td>Linear MCP</td></tr>
+        <tr><td>ingest-jira</td><td>Issues &amp; status</td><td>Atlassian MCP</td></tr>
+        <tr><td>ingest-glean</td><td>Activity + discovery</td><td>Glean MCP</td></tr>
+        <tr><td>ingest-claude</td><td>Significant sessions</td><td>(built-in)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 12 — HOW IT'S DIFFERENT
+════════════════════════════════════════ -->
+<div class="slide" data-i="11">
+  <div class="kicker a">Why This Matters</div>
+  <h2 class="a">Not a note-taking app. Not RAG. A knowledge maintenance system.</h2>
+  <div class="a" style="display:flex;gap:2rem;align-items:start;">
+    <div style="flex:1;">
+      <table class="tbl" style="font-size:0.8rem;">
+        <tr><th style="width:40%;">Traditional / RAG</th><th>Knowledge Vault</th></tr>
+        <tr><td style="color:var(--slate3);">You write everything manually</td><td><span class="green">System ingests automatically from 10 sources</span></td></tr>
+        <tr><td style="color:var(--slate3);">Notes rot silently</td><td><span class="green">Staleness detected, flagged, and corrected</span></td></tr>
+        <tr><td style="color:var(--slate3);">No evidence trail</td><td><span class="green">Every claim traces to an immutable source file</span></td></tr>
+        <tr><td style="color:var(--slate3);">Search by keyword</td><td><span class="green">Query by meaning with LLM synthesis</span></td></tr>
+        <tr><td style="color:var(--slate3);">Connections are manual</td><td><span class="green">Cross-references built automatically</span></td></tr>
+        <tr><td style="color:var(--slate3);">No feedback loop</td><td><span class="green">Brief feedback improves next pipeline run</span></td></tr>
+        <tr><td style="color:var(--slate3);">Confidence is implicit</td><td><span class="green">Confidence is scored and visible (0.3&ndash;0.9)</span></td></tr>
+        <tr><td style="color:var(--slate3);">Re-searches every time</td><td><span class="green">Maintains synthesized knowledge that compounds</span></td></tr>
+      </table>
+    </div>
+    <div style="flex:0.7;">
+      <div class="card card-blue" style="margin-bottom:0.5rem;">
+        <h4>For PMs and product leaders</h4>
+        <p>Customer intel, project status, commitments, and cross-team patterns &mdash; all maintained automatically from your daily workflow.</p>
+      </div>
+      <div class="card card-green" style="margin-bottom:0.5rem;">
+        <h4>For engineering leads</h4>
+        <p>Architecture decisions, tech debt tracking, team discussions, PR context &mdash; all evidence-backed and queryable.</p>
+      </div>
+      <div class="card card-purple" style="margin-bottom:0.5rem;">
+        <h4>For anyone with Claude Code</h4>
+        <p>If your knowledge is scattered across 5+ tools and you want Claude to actually remember your work, this is the system.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SLIDE 13 — CLOSE
+════════════════════════════════════════ -->
+<div class="slide s-close" data-i="12">
+  <h1 class="a">Give your AI a persistent brain</h1>
+  <p class="a" style="font-size:1.05rem;color:var(--slate2);max-width:560px;line-height:1.7;margin-bottom:0.3rem;font-style:italic;">"Instead of RAG, have the LLM incrementally build and maintain a persistent wiki."</p>
+  <p class="a" style="font-size:0.82rem;color:var(--slate3);margin-bottom:1.5rem;">&mdash; Andrej Karpathy</p>
+  <div class="a" style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.5rem;">
+    <span class="badge badge-blue" style="font-size:0.7rem;">18 skills</span>
+    <span class="badge badge-green" style="font-size:0.7rem;">10 data sources</span>
+    <span class="badge badge-purple" style="font-size:0.7rem;">self-correcting</span>
+    <span class="badge badge-amber" style="font-size:0.7rem;">evidence-backed</span>
+    <span class="badge badge-teal" style="font-size:0.7rem;">5-min setup</span>
+  </div>
+  <div class="a" style="display:flex;gap:0.6rem;justify-content:center;">
+    <div class="callout callout-blue" style="display:inline-block;max-width:260px;">
+      <p style="font-size:0.82rem;text-align:center;"><span class="b">Get started</span><br><span class="mono">/vault-setup</span></p>
+    </div>
+    <div class="callout callout-green" style="display:inline-block;max-width:260px;">
+      <p style="font-size:0.82rem;text-align:center;"><span class="b">Run the pipeline</span><br><span class="mono">/vault-orchestrator</span></p>
+    </div>
+  </div>
+  <p class="a" style="font-size:0.72rem;color:var(--slate4);margin-top:1.5rem;">Built by Dan Carmel &bull; Amplitude &bull; April 2026 &bull; Claude Code + Obsidian</p>
+</div>
+
+</div>
+
+<div class="nav">
+  <button onclick="go(-1)">&larr;</button>
+  <span class="ct" id="ct">1 / 13</span>
+  <button onclick="go(1)">&rarr;</button>
+</div>
+
+<script>
+let cur = 0;
+const slides = [...document.querySelectorAll('.slide')];
+const tot = slides.length;
+
+function show(n) {
+  slides.forEach((s, i) => {
+    s.classList.remove('active', 'prev');
+    if (i < n) s.classList.add('prev');
+    if (i === n) {
+      s.querySelectorAll('.a').forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+  });
+  slides[n].classList.add('active');
+  document.getElementById('ct').textContent = `${n + 1} / ${tot}`;
+  document.getElementById('bar').style.width = `${((n + 1) / tot) * 100}%`;
+}
+
+function go(d) {
+  const nx = cur + d;
+  if (nx >= 0 && nx < tot) { cur = nx; show(cur); }
+}
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown',' '].includes(e.key)) { e.preventDefault(); go(1); }
+  if (['ArrowLeft','ArrowUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+});
+
+let tx = 0;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+document.addEventListener('touchend', e => {
+  const d = tx - e.changedTouches[0].clientX;
+  if (Math.abs(d) > 50) go(d > 0 ? 1 : -1);
+});
+
+show(0);
+</script>
+</body>
+</html>

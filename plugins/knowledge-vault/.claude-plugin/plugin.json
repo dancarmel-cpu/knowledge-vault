@@ -1,0 +1,5 @@
+{
+  "name": "knowledge-vault",
+  "description": "A self-maintaining personal knowledge base — automated ingestion from Slack, Gmail, meetings, Confluence, Notion, and more into a structured, confidence-scored Obsidian wiki",
+  "version": "1.0.0"
+}
