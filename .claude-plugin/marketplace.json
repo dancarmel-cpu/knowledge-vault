@@ -1,0 +1,35 @@
+{
+  "name": "knowledge-vault-marketplace",
+  "owner": {
+    "name": "Dan Carmel"
+  },
+  "metadata": {
+    "description": "A self-maintaining personal knowledge base powered by Claude Code. Automated ingestion, confidence-scored wiki pages, self-correcting validation, and daily briefings.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "knowledge-vault",
+      "source": "./plugins/knowledge-vault",
+      "strict": false,
+      "description": "18 skills for building and maintaining a personal knowledge vault — automated ingestion from 10 data sources, wiki synthesis, self-correcting validation, and daily briefings",
+      "version": "1.0.0",
+      "author": {
+        "name": "Dan Carmel"
+      },
+      "homepage": "https://dancarmel-cpu.github.io/knowledge-vault/",
+      "repository": "https://github.com/dancarmel-cpu/knowledge-vault",
+      "license": "MIT",
+      "keywords": [
+        "knowledge-base",
+        "wiki",
+        "obsidian",
+        "ingestion",
+        "daily-brief",
+        "self-correcting",
+        "karpathy"
+      ],
+      "category": "productivity"
+    }
+  ]
+}
