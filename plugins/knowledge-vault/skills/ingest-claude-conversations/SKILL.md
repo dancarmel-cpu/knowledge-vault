@@ -58,18 +58,35 @@ ingested: YYYY-MM-DD
 ---
 ```
 
-For each significant session:
+For each significant session, save a **detailed** session log — not a 2-3 sentence summary. Sessions are inherently already summaries (no raw transcript is available), so push the other direction: include as much recoverable context as possible.
+
 ```
 ### YYYY-MM-DD: {Topic}
 **Type**: {strategy/research/analysis/system-design/document-creation}
-**Summary**: {2-3 sentences on what was discussed/decided/created}
-**Key decisions**: {if any}
-**Artifacts**: {files created or modified}
-**Open items**: {if any}
+**Duration/scope**: {rough estimate — quick session, full hour, multi-session}
+
+**What was discussed** (comprehensive):
+{Paragraph or bulleted narrative — include named entities (people, projects, customers, systems), specific questions raised, hypotheses explored, conclusions reached. More detail is always better. Write enough that someone reading this in 3 months understands exactly what happened.}
+
+**Decisions made** (with rationale):
+{Each decision as: DECISION: [what] — because [why]. Include alternatives considered and why they were rejected. These are the highest-value items.}
+
+**Open questions / next steps**:
+{Unresolved items, planned follow-ups, things to revisit}
+
+**Artifacts created or modified**:
+{File paths, document titles, wiki pages updated}
+
+**Named entities found**:
+{People mentioned: [names + roles if known]}
+{Projects/initiatives: [names]}
+{Customers/accounts: [names]}
 ```
 
-For major sessions that produced substantial output, also save a standalone file:
+For major sessions that produced substantial output (decks, specs, architectural decisions), ALSO save a standalone file:
 `sources/documents/claude-session-{YYYY-MM-DD}-{topic-slug}.md`
+
+The goal is maximum recoverable detail — Claude sessions can't be replayed, so every specific fact, decision, and entity must be captured at ingest time. Unlike other sources where verbatim capture is possible, here you must reconstruct from memory; make it count.
 
 ## Step 5: Check for Memory Drift
 

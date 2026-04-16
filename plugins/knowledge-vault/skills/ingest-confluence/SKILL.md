@@ -62,7 +62,7 @@ ingested: YYYY-MM-DD
 ---
 ```
 
-Then the page content.
+Then the **complete page content — verbatim, unabridged**. Every heading, every paragraph, every table cell, every bullet. Do NOT summarize or compress any section. vault-daily-sync is the synthesis step; ingest is raw capture only.
 
 ### Deduplication
 Check if a file with the same slug already exists:
@@ -86,6 +86,6 @@ Append to `log.md`:
 
 ## Rules
 - ONLY save to `sources/confluence/`. Never touch `wiki/`.
-- Preserve page structure (headings, tables, lists).
+- Save the complete page content verbatim — no summarization, no excerpting. Full text only, including all tables, lists, and inline formatting you can capture.
 - Don't re-save pages that haven't meaningfully changed.
 - **NEVER use Bash for data processing** -- the safety classifier hard-blocks shell expansions, loops, cd+redirect, jq pipes, and python -c. Use Read/Write/Grep/Glob tools instead. Parse JSON in-context. Bash is ONLY for: git commands, date, and trivial single commands with no pipes or redirections.

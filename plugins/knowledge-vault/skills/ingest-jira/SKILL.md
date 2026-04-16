@@ -70,9 +70,17 @@ For each issue:
 #### {Issue Key}: {Summary}
 **Status**: {status} | **Assignee**: {assignee} | **Priority**: {priority}
 **Project**: {project name} | **Type**: {issue type}
-{Description excerpt or key comments}
-{Link to issue}
+**Labels**: {labels if any} | **Fix Version**: {version if any}
+**Link**: {URL}
+
+**Description** (full verbatim):
+{Complete issue description text — do NOT summarize or excerpt}
+
+**Comments** (full verbatim, all of them):
+{Each comment with author, date, and complete text — do NOT summarize}
 ```
+
+**Important**: Save the complete description and all comments verbatim. No excerpts, no paraphrasing. vault-daily-sync is the synthesis step — ingest is a raw capture step only. Specific detail (exact job titles, precise commitments, named features) must survive ingest intact or it's gone forever.
 
 ### Completion tracking
 Issues moved to "Done" or "Closed" → log as completed. Feeds into overdue commitment resolution.

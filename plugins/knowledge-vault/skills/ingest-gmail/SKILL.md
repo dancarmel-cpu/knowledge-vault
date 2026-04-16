@@ -64,7 +64,8 @@ For each thread, save:
 ```
 #### {Subject line}
 **From**: {sender} | **To**: {recipients} | **Date**: {date}
-{email body — summarized if very long, but preserve key decisions/commitments verbatim}
+
+{Full email body — verbatim, unabridged. Do NOT summarize or compress. The wiki synthesis step (vault-daily-sync) will extract meaning later. Every word of the original is a potential source for entity extraction — job titles, commitments, project names, and context are all in the detail that gets lost in summaries.}
 ```
 
 ## Step 3: Update Ingest Timestamp
@@ -84,6 +85,7 @@ Append to `log.md`:
 
 ## Rules
 - ONLY save to `sources/documents/`. Never touch `wiki/`.
-- Preserve key decisions and commitments verbatim — don't over-summarize.
+- Save the complete email body verbatim — no summarization, no excerpting. Length is fine. The pipeline reads these raw files at Phase 2; compression is vault-daily-sync's job, not yours.
+- If an email thread has multiple messages, save each message in full.
 - Skip auto-generated emails (calendar invites, CI notifications).
 - **NEVER use Bash for data processing** -- the safety classifier hard-blocks shell expansions, loops, cd+redirect, jq pipes, and python -c. Use Read/Write/Grep/Glob tools instead. Parse JSON in-context. Bash is ONLY for: git commands, date, and trivial single commands with no pipes or redirections.
